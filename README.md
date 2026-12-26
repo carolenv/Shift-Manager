@@ -19,7 +19,7 @@ Python 3.8 or higher.
 - discord.py
 - python-dotenv
 
-This Repository doesn't include the .json files because those contain sensitive information! Just create them and put empty brackets.
+This Repository doesn't include the .json files because those contain sensitive information!
 
 ## Features
 
