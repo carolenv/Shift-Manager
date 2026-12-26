@@ -28,6 +28,7 @@ def printFile(text):
 
 # CHANGE TO YOUR GUILD ID
 GUILD = discord.Object(id = 1522861009386209320)
+guildIcon = ""
 
 # Image displayed on the On-Duty Display when no mods are available
 noModsAvailable = "https://cdn.discordapp.com/attachments/1524742910975938630/1530480633569083503/Untitled88_20260725153955.png?ex=6a913c29&is=6a8feaa9&hm=e349b012b65fe7e32c215b4f2b9e6c2f16b65a5ecd5da11ea3c0933244cc28cd&animated=true"
@@ -86,6 +87,11 @@ async def hasData(mod):
 
 @client.event
 async def on_ready():
+    # Icon Display for some commands
+    myGuild = client.get_guild(GUILD.id)
+    global guildIcon
+    guildIcon = myGuild.icon.url
+
     printFile(f"Logged on as {client.user}!")
     if not online_check.is_running():
         online_check.start()
@@ -221,7 +227,7 @@ async def start(interaction: discord.Interaction, dms: bool=False):
         description = f"Hi {interaction.user.mention}! You have started a shift in Sining Gang, meaning that you are now actively moderating the server, and your status will be updated for all members to see. This bot will periodically be DMing you to check if you're still active, so please read the instructions once it does.\n\nTo end your shift, run `/shift_end`.",
         color = discord.Color.blurple()
     )
-    startedEmbed.set_thumbnail(url = GUILD.icon.url)
+    startedEmbed.set_thumbnail(url = guildIcon)
     await interaction.user.send(embed = startedEmbed)
 
     startedLog = discord.Embed(
@@ -549,7 +555,7 @@ async def general(interaction: discord.Interaction):
         description = "Run `/help [category]` to get more detailed information about each category!\nThe bot exists for the Sining Gang moderation team to better support each other and its members, allowing us to share information about our current availability and remind ourselves about it with a few useful commands!\n[Source Code](https://github.com/imstraightasaline/Shift-Manager)",
         color = discord.Color.blurple()
     )
-    helpEmbed.set_thumbnail(url = GUILD.icon.url)
+    helpEmbed.set_thumbnail(url = guildIcon)
     helpEmbed.add_field(
         name = "Shift System",
         value = "`/shift start [dms: true/false]` - Starts a new shift, DMs off by default\n`/shift pause` - Pauses your current shift\n`/shift continue` - Unpauses your current shift\n`/shift end` - Ends your current shift",
@@ -672,7 +678,7 @@ displayEmbed = discord.Embed(
     description = "The following moderators are currently available! You are free to ping the ones **On-Duty** if you have any concerns that need immediate attention. If there are currently no mods on-duty, please notify an online mod under **Available**.",
     color = discord.Color.green()
 )
-displayEmbed.set_thumbnail(url = GUILD.icon.url)
+displayEmbed.set_thumbnail(url = guildIcon)
 
 async def setupDisplay():
     embed = discord.Embed()
