@@ -12,14 +12,12 @@ Credits to whoever made a similar system in [Alpine Ascents Roblox](https://x.co
 
 ## Requirements
 
-Python 3.8 or higher.
+Python 3.8+
 
 ### Packages
 
 - discord.py
 - python-dotenv
-
-This Repository doesn't include the .json files because those contain sensitive information!
 
 ## Features
 
