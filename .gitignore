@@ -180,7 +180,5 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 
-# JSON
-*.json
-
-*.txt
+# No logs
+logs.txt

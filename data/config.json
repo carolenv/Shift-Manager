@@ -1,0 +1,13 @@
+{
+    "logs": 0,
+    "remind": {
+        "channel": 0
+    },
+    "display": {
+        "msg": 0,
+        "channel": 0,
+        "on_duty": {},
+        "active": {}
+    },
+    "reconnected": false
+}
