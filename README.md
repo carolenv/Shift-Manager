@@ -19,7 +19,7 @@ Python 3.8 or higher.
 - discord.py
 - python-dotenv
 
-This Repository doesn't include the .json files because those contain sensitive information! Just create them and put empty brackets.
+This Repository doesn't include the .json files because those contain sensitive information!
 
 ## Features
 
@@ -34,4 +34,4 @@ Displays a message in public chat of people on shift and also those in their act
 
 ---
 
-### Please DM `dcarolena` on Discord about any concerns, thank you!
+### Please DM `carolenv` on Discord about any concerns, thank you!
