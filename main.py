@@ -26,7 +26,11 @@ def printFile(text):
     print(now + text, file = f)
     return f.close()
 
+# CHANGE TO YOUR GUILD ID
 GUILD = discord.Object(id = 1522861009386209320)
+
+# Image displayed on the On-Duty Display when no mods are available
+noModsAvailable = "https://cdn.discordapp.com/attachments/1524742910975938630/1530480633569083503/Untitled88_20260725153955.png?ex=6a913c29&is=6a8feaa9&hm=e349b012b65fe7e32c215b4f2b9e6c2f16b65a5ecd5da11ea3c0933244cc28cd&animated=true"
 
 reconnectAttempts = 0
 
@@ -182,7 +186,10 @@ async def on_voice_state_update(member, before, after):
     if after.self_video and member.guild_permissions.mute_members == False and vcDebounce == False:
         vcDebounce = True
         await member.move_to(None)
-        await member.send("Hey there! You've been kicked from a VC because you opened your camera.\nA friendly reminder that our server does not allow cameras in VC as of [rule 16](<https://discord.com/channels/1522861009386209320/1522868794115227678/1522894399778984066>) due to privacy and safety concerns.\nThank you for understanding!")
+        try:
+            await member.send("Hey there! You've been kicked from a VC because you opened your camera.\nA friendly reminder that our server does not allow cameras in VC as of [rule 16](<https://discord.com/channels/1522861009386209320/1522868794115227678/1522894399778984066>) due to privacy and safety concerns.\nThank you for understanding!")
+        except Exception as err:
+            printFile(repr(err))
         vcDebounce = False
     return
 
@@ -214,7 +221,7 @@ async def start(interaction: discord.Interaction, dms: bool=False):
         description = f"Hi {interaction.user.mention}! You have started a shift in Sining Gang, meaning that you are now actively moderating the server, and your status will be updated for all members to see. This bot will periodically be DMing you to check if you're still active, so please read the instructions once it does.\n\nTo end your shift, run `/shift_end`.",
         color = discord.Color.blurple()
     )
-    startedEmbed.set_thumbnail(url = "https://cdn.discordapp.com/icons/1522861009386209320/a_d38d426dbc09afb9d94859870cf4cf47.webp?size=512&animated=true")
+    startedEmbed.set_thumbnail(url = GUILD.icon.url)
     await interaction.user.send(embed = startedEmbed)
 
     startedLog = discord.Embed(
@@ -542,7 +549,7 @@ async def general(interaction: discord.Interaction):
         description = "Run `/help [category]` to get more detailed information about each category!\nThe bot exists for the Sining Gang moderation team to better support each other and its members, allowing us to share information about our current availability and remind ourselves about it with a few useful commands!\n[Source Code](https://github.com/imstraightasaline/Shift-Manager)",
         color = discord.Color.blurple()
     )
-    helpEmbed.set_thumbnail(url = "https://cdn.discordapp.com/icons/1522861009386209320/a_d38d426dbc09afb9d94859870cf4cf47.webp?size=512&animated=true")
+    helpEmbed.set_thumbnail(url = GUILD.icon.url)
     helpEmbed.add_field(
         name = "Shift System",
         value = "`/shift start [dms: true/false]` - Starts a new shift, DMs off by default\n`/shift pause` - Pauses your current shift\n`/shift continue` - Unpauses your current shift\n`/shift end` - Ends your current shift",
@@ -658,14 +665,14 @@ emptyDisplayEmbed = discord.Embed(
     description = "There are currently no available moderators, feel free to open a <#1522890700016848987> if you require assistance!",
     color = discord.Color.red()
 )
-emptyDisplayEmbed.set_thumbnail(url = "https://cdn.discordapp.com/attachments/1524742910975938630/1530480633569083503/Untitled88_20260725153955.png?ex=6a913c29&is=6a8feaa9&hm=e349b012b65fe7e32c215b4f2b9e6c2f16b65a5ecd5da11ea3c0933244cc28cd&animated=true")
+emptyDisplayEmbed.set_thumbnail(url = noModsAvailable)
 
 displayEmbed = discord.Embed(
     title = "Available Moderators",
     description = "The following moderators are currently available! You are free to ping the ones **On-Duty** if you have any concerns that need immediate attention. If there are currently no mods on-duty, please notify an online mod under **Available**.",
     color = discord.Color.green()
 )
-displayEmbed.set_thumbnail(url = "https://cdn.discordapp.com/icons/1522861009386209320/a_d38d426dbc09afb9d94859870cf4cf47.webp?size=512&animated=true")
+displayEmbed.set_thumbnail(url = GUILD.icon.url)
 
 async def setupDisplay():
     embed = discord.Embed()

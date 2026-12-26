@@ -14,6 +14,17 @@ Credits to whoever made a similar system in [Alpine Ascents Roblox](https://x.co
 
 Python 3.8+
 
+Create a .env file that contains your Discord Bot's token.
+```
+TOKEN=BOT_TOKEN_HERE
+```
+
+Change the GUILD to yours.
+```
+# CHANGE TO YOUR GUILD ID
+GUILD = discord.Object(id = YOUR_GUILD_ID_HERE)
+```
+
 ### Packages
 
 - discord.py
@@ -29,6 +40,9 @@ Moderators can set their active days and hours, and the bot will remind them whe
 
 ### On-Duty Display
 Displays a message in public chat of people on shift and also those in their active hours so server members can ping/DM moderators in case something happens.
+
+### Anti-Camera
+Kicks people out of VC when they turn on their camera.
 
 ---
 
